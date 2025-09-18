@@ -36,10 +36,10 @@ class ZeroShotAudioClassificationPipelineTests(unittest.TestCase):
         )
         dataset = load_dataset("hf-internal-testing/ashraq-esc50-1-dog-example")
         audio = dataset["train"]["audio"][-1]["array"]
-        output = audio_classifier(audio, candidate_labels=["Sound of a dog", "Sound of vaccum cleaner"])
+        output = audio_classifier(audio, candidate_labels=["Sound of a dog", "Sound of vacuum cleaner"])
         self.assertEqual(
             nested_simplify(output),
-            [{"score": 0.501, "label": "Sound of a dog"}, {"score": 0.499, "label": "Sound of vaccum cleaner"}],
+            [{"score": 0.501, "label": "Sound of a dog"}, {"score": 0.499, "label": "Sound of vacuum cleaner"}],
         )
 
     @require_torch
@@ -56,7 +56,7 @@ class ZeroShotAudioClassificationPipelineTests(unittest.TestCase):
         # This is an audio of a dog
         dataset = load_dataset("hf-internal-testing/ashraq-esc50-1-dog-example")
         audio = dataset["train"]["audio"][-1]["array"]
-        output = audio_classifier(audio, candidate_labels=["Sound of a dog", "Sound of vaccum cleaner"])
+        output = audio_classifier(audio, candidate_labels=["Sound of a dog", "Sound of vacuum cleaner"])
 
         self.assertEqual(
             nested_simplify(output),
@@ -66,26 +66,26 @@ class ZeroShotAudioClassificationPipelineTests(unittest.TestCase):
             ],
         )
 
-        output = audio_classifier([audio] * 5, candidate_labels=["Sound of a dog", "Sound of vaccum cleaner"])
+        output = audio_classifier([audio] * 5, candidate_labels=["Sound of a dog", "Sound of vacuum cleaner"])
         self.assertEqual(
             nested_simplify(output),
             [
                 [
                     {"score": 1.0, "label": "Sound of a dog"},
-                    {"score": 0.0, "label": "Sound of vaccum cleaner"},
+                    {"score": 0.0, "label": "Sound of vacuum cleaner"},
                 ],
             ]
             * 5,
         )
         output = audio_classifier(
-            [audio] * 5, candidate_labels=["Sound of a dog", "Sound of vaccum cleaner"], batch_size=5
+            [audio] * 5, candidate_labels=["Sound of a dog", "Sound of vacuum cleaner"], batch_size=5
         )
         self.assertEqual(
             nested_simplify(output),
             [
                 [
                     {"score": 1.0, "label": "Sound of a dog"},
-                    {"score": 0.0, "label": "Sound of vaccum cleaner"},
+                    {"score": 0.0, "label": "Sound of vacuum cleaner"},
                 ],
             ]
             * 5,
